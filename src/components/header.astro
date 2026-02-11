@@ -1,0 +1,66 @@
+<header
+  id="main-header"
+  class="fixed transition-[top] top-0 left-0 w-full min-h-10 grid items-center px-4 bg-neutral-100/65 dark:bg-neutral-900/65 backdrop-blur-md z-50"
+>
+  <div
+    class="w-full max-w-5xl mx-auto flex flex-wrap justify-between items-center"
+  >
+    <section class="flex gap-1 items-center">
+      <span class="icon-app text-2xl text-wine"></span><h1
+        class="font-bold tracking-wider"
+      >
+        NÓMADA
+      </h1>
+    </section>
+    <section></section>
+    <section class="flex items-center">
+      <button id="theme-button" class="text-lg size-6 cursor-pointer"></button>
+    </section>
+  </div>
+</header>
+
+<script>
+  const headerEl: HTMLElement | null = document.getElementById("main-header");
+  const themeBtn: HTMLElement | null = document.getElementById("theme-button");
+
+  // * eventos de scroll para el header
+  if (headerEl) {
+    let lastScrollTop = 0;
+    document.addEventListener("scroll", () => {
+      let scrollTop =
+        globalThis.pageYOffset || document.documentElement.scrollTop;
+      if (scrollTop > lastScrollTop && scrollTop > 40) {
+        headerEl.classList.add("-top-full!");
+      } else {
+        headerEl.classList.remove("-top-full!");
+      }
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+    });
+  }
+
+  // control de del botón usado para el tema de la página
+  if (themeBtn) {
+    const getCurrentTheme = (): "dark" | "light" =>
+      document.documentElement.getAttribute("data-theme") as "dark" | "light";
+
+    const toggleIconTheme = (theme: "dark" | "light") => {
+      if (theme === "dark") {
+        themeBtn.classList.remove("icon-moon");
+        themeBtn.classList.add("icon-sun");
+      } else {
+        themeBtn.classList.remove("icon-sun");
+        themeBtn.classList.add("icon-moon");
+      }
+    };
+
+    toggleIconTheme(getCurrentTheme());
+
+    themeBtn.addEventListener("click", () => {
+      const newTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+
+      toggleIconTheme(newTheme);
+      document.documentElement.setAttribute("data-theme", newTheme);
+      globalThis.localStorage.setItem("theme", newTheme);
+    });
+  }
+</script>

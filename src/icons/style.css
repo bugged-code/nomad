@@ -1,11 +1,11 @@
 @font-face {
   font-family: "icomoon";
-  src: url("./icomoon.eot?kcs93");
+  src: url("./icomoon.eot?t2q1mx");
   src:
-    url("./icomoon.eot?kcs93#iefix") format("embedded-opentype"),
-    url("./icomoon.ttf?kcs93") format("truetype"),
-    url("./icomoon.woff?kcs93") format("woff"),
-    url("./icomoon.svg?kcs93#icomoon") format("svg");
+    url("./icomoon.eot?t2q1mx#iefix") format("embedded-opentype"),
+    url("./icomoon.ttf?t2q1mx") format("truetype"),
+    url("./icomoon.woff?t2q1mx") format("woff"),
+    url("./icomoon.svg?t2q1mx#icomoon") format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -27,9 +27,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-sun:before {
+  content: "\e902";
+}
 .icon-arrow:before {
   content: "\e900";
 }
 .icon-app:before {
   content: "\e901";
+}
+.icon-moon:before {
+  content: "\e903";
 }

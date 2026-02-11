@@ -31,7 +31,7 @@ const { title = "NÓMADA | GUSS" } = Astro.props as Props;
       })();
 
       document.documentElement.setAttribute("data-theme", theme);
-      window.localStorage.setItem("theme", theme);
+      globalThis.localStorage.setItem("theme", theme);
     </script>
   </head>
   <body
