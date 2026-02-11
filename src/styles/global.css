@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-wine: #872341;
+  --color-wine-secondary: #22092c;
+  --color-wine-secondary-dark: #ecd9f3;
+  --color-translucent: #f05941;
+}
+
+* {
+  box-sizing: border-box;
+}
