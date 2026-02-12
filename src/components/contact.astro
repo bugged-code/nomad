@@ -1,0 +1,139 @@
+<section class="w-full px-4 pt-6 pb-4">
+  <div class="w-full max-w-4xl mx-auto grid md:flex gap-8 md:gap-10">
+    <div class="flex-1 grid gap-8">
+      <div class="grid gap-4">
+        <h3 class="text-4xl font-bold text-wine tracking-wider">~ CONTACTO</h3>
+        <p class="text-justify text-pretty leading-5">
+          En&nbsp;<b translate="no">NÓMADA</b>&nbsp;Estamos comprometidos a
+          ayudarle a alcanzar sus objetivos comerciales de manera eficaz y
+          eficiente.
+        </p>
+      </div>
+      <div class="flex gap-4">
+        <div
+          class="w-8 h-8 bg-wine text-zinc-100 grid place-items-center rounded-md"
+        >
+          <span class="icon-shop text-xl"></span>
+        </div>
+        <div class="flex-1 grid gap-2">
+          <h4 class="font-bold text-xl tracking-wider">Soporte de ventas</h4>
+          <p
+            class="text-justify text-wine-secondary dark:text-wine-secondary-dark leading-5"
+          >
+            Nuestro equipo comercial está capacitado para entender sus
+            necesidades específicas y ofrecerle soluciones adaptadas a su
+            proyecto.
+          </p>
+          <a
+            href="https://github.com/bugged-code"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="text-translucent font-bold text-sm"
+          >
+            CONTÁCTENOS &gt;
+          </a>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div
+          class="w-8 h-8 bg-wine text-zinc-100 grid place-items-center rounded-md"
+        >
+          <span class="icon-settings text-xl"></span>
+        </div>
+        <div class="flex-1 grid gap-2">
+          <h4 class="font-bold text-xl tracking-wider">Soporte técnico</h4>
+          <p
+            class="text-justify text-wine-secondary dark:text-wine-secondary-dark leading-5"
+          >
+            Nuestro equipo comercial está capacitado para entender sus
+            necesidades específicas y ofrecerle soluciones adaptadas a su
+            proyecto.
+          </p>
+          <a href="#" class="text-translucent font-bold text-sm">
+            ÚNETE A NUESTRO DISCORD &gt;
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 flex flex-col justify-between gap-12">
+      <form id="contact-form" class="grid gap-6" method="post">
+        <input
+          id="email"
+          placeholder="Correo"
+          autocomplete="off"
+          required
+          class="w-full py-2 px-4 outline-none focus:outline-wine/20 bg-white dark:bg-neutral-950 rounded-sm"
+        />
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Número de teléfono"
+          autocomplete="off"
+          class="w-full py-2 px-4 outline-none focus:outline-wine/20 bg-white dark:bg-neutral-950 rounded-sm"
+        />
+        <textarea
+          required
+          id="message"
+          placeholder="Mensaje"
+          rows={4}
+          class="resize-none w-full py-2 px-4 outline-none focus:outline-wine/20 bg-white dark:bg-neutral-950 rounded-sm"
+        ></textarea>
+        <button
+          type="submit"
+          class="w-full border border-zinc-900 dark:border-zinc-100 rounded-md py-2 px-4"
+          >Enviar</button
+        >
+      </form>
+      <div
+        class="w-full bg-neutral-50 dark:bg-neutral-950 rounded-md py-4 px-4 grid gap-4"
+      >
+        <h3 class="text-xl font-bold tracking-wider">Colaborar</h3>
+        <a
+          href="https://github.com/bugged-code"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="flex gap-2 items-center text-translucent"
+        >
+          <span class="icon-github"></span>
+          &nbsp;Github/bugged-code
+        </a>
+        <a href="#" class="flex gap-2 items-center text-translucent">
+          <span class="icon-linkedin"></span>
+          &nbsp;Linkedin/gusstavo-renteria
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface IFormInput {
+    email: string;
+    phone: string;
+    message: string;
+  }
+
+  const contactForm = document.getElementById(
+    "contact-form",
+  ) as HTMLFormElement;
+
+  const email = document.getElementById("email") as HTMLInputElement;
+  const phone = document.getElementById("phone") as HTMLInputElement;
+  const message = document.getElementById("message") as HTMLTextAreaElement;
+
+  contactForm?.addEventListener("submit", (e: SubmitEvent) => {
+    e.preventDefault();
+
+    // TODO: validar mensaje
+
+    const formInput: IFormInput = {
+      email: email.value,
+      phone: phone.value,
+      message: message.value,
+    };
+
+    email.value = "";
+    phone.value = "";
+    message.value = "";
+  });
+</script>
